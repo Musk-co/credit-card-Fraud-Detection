@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraud estimate demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">Learning project</p>
+      <h1>Transaction fraud estimate</h1>
+      <p>Enter the model's dataset features to get a probability estimate.</p>
+      <p class="notice">
+        This result is only a model estimate for review. It is not a confirmed fraud
+        determination and must not trigger an automatic financial or operational action.
+        Do not enter card numbers, CVVs, passwords, or other payment credentials.
+      </p>
+    </header>
+
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Transaction features</h2>
+      <form id="transaction-form">
+        <div class="field-grid">
+          <label>
+            Amount
+            <input name="amount" type="number" step="any" value="25.50" required>
+          </label>
+          <label>
+            Time value (raw)
+            <input name="time_value" type="number" step="any" value="3600" required>
+          </label>
+        </div>
+        <p class="hint">The prefilled values are synthetic placeholders for trying the form.</p>
+
+        <details>
+          <summary>V1 through V28 model features</summary>
+          <p class="hint">These are numeric dataset features, not card details.</p>
+          <div id="v-fields" class="field-grid"></div>
+        </details>
+
+        <button id="submit-button" type="submit">Estimate risk</button>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="panel result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Model estimate</h2>
+      <dl>
+        <div><dt>Fraud probability</dt><dd id="probability"></dd></div>
+        <div><dt>Risk score</dt><dd id="risk-score"></dd></div>
+        <div><dt>Risk category</dt><dd id="risk-category"></dd></div>
+        <div><dt>Model decision</dt><dd id="model-decision"></dd></div>
+      </dl>
+      <p id="result-disclaimer" class="hint"></p>
+    </section>
+  </main>
+</body>
+</html>
